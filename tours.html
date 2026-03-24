@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cliq Adventures | Tours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="tours">
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">Cliq Adventures</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="tours.html">Tours</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-tours">
+      <div class="container">
+        <h1>Tours & Packages</h1>
+        <p>Choose from safari, beach, mountain and cultural experiences across East Africa.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">Find Your Perfect Trip</h2>
+      <p class="section-subtitle">Filter packages by your preferred adventure style.</p>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="safari">Safari</button>
+        <button class="filter-btn" data-filter="beach">Beach</button>
+        <button class="filter-btn" data-filter="mountain">Mountain</button>
+        <button class="filter-btn" data-filter="cultural">Cultural</button>
+      </div>
+      <div class="grid grid-3" id="tourGrid">
+        <article class="card tour-item" data-type="safari"><img src="the great migration.jpeg" alt="Maasai Mara Safari" /><div class="card-body"><h3 class="card-title">Great Migration Express</h3><p class="card-meta">5 days · KES 65,000</p><p class="card-text">Witness the great wildebeest migration with expert guides and camps.</p><a href="contact.html" class="btn">Book Now</a></div></article>
+        <article class="card tour-item" data-type="safari"><img src="amboseli tours.jpeg" alt="Amboseli Safari" /><div class="card-body"><h3 class="card-title">Amboseli Highlights</h3><p class="card-meta">4 days · KES 48,000</p><p class="card-text">Iconic views of Mt. Kilimanjaro plus encounters with elephant families.</p><a href="contact.html" class="btn">Book Now</a></div></article>
+        <article class="card tour-item" data-type="beach"><img src="diani escapades.jpeg" alt="Diani Beach" /><div class="card-body"><h3 class="card-title">Diani Dream Retreat</h3><p class="card-meta">6 days · KES 78,000</p><p class="card-text">Beachfront resort with water sports, relaxation, and ocean views.</p><a href="contact.html" class="btn">Book Now</a></div></article>
+        <article class="card tour-item" data-type="beach"><img src="zanzibar experience.jpeg" alt="Zanzibar" /><div class="card-body"><h3 class="card-title">Zanzibar Island Escape</h3><p class="card-meta">5 days · KES 82,000</p><p class="card-text">Spice farms, historic Stone Town, and turquoise waters.</p><a href="contact.html" class="btn">Book Now</a></div></article>
+        <article class="card tour-item" data-type="mountain"><img src="mount kenya.jpeg" alt="Mount Kenya" /><div class="card-body"><h3 class="card-title">Mount Kenya Trek</h3><p class="card-meta">7 days · KES 92,000</p><p class="card-text">Summit approach and alpine landscapes for adventurous hikers.</p><a href="contact.html" class="btn">Book Now</a></div></article>
+        <article class="card tour-item" data-type="cultural"><img src="cultural safari.jpeg" alt="Cultural" /><div class="card-body"><h3 class="card-title">Cultural Heritage Journey</h3><p class="card-meta">4 days · KES 52,000</p><p class="card-text">Visit local communities, markets, and traditional performances.</p><a href="contact.html" class="btn">Book Now</a></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-columns">
+      <div><h4>Cliq Adventures</h4><p>Escaping the ordinary, one adventure at a time.</p></div>
+      <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="tours.html">Tours</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Follow Us</h4><div class="social"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a></div></div>
+    </div>
+    <div class="container footer-bar">© 2024 Cliq Adventures | Victor Maina | BCS-05-0069/2024</div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const tours = document.querySelectorAll('.tour-item');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          buttons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          const filter = this.dataset.filter;
+          tours.forEach(tour => {
+            if (filter === 'all' || tour.dataset.type === filter) {
+              tour.style.display = 'block';
+            } else {
+              tour.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

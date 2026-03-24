@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cliq Adventures | Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="contact">
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">Cliq Adventures</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="tours.html">Tours</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-contact">
+      <div class="container">
+        <h1>Get In Touch</h1>
+        <p>We’re ready to plan your safari adventure—send us a message today.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">Reach Out</h2>
+      <p class="section-subtitle">Fill out the form and we will get back to you within 24 hours.</p>
+      <form id="contactForm" class="form-grid" novalidate>
+        <div>
+          <input type="text" id="name" name="name" placeholder="Full Name" required />
+          <div class="error" id="errorName"></div>
+        </div>
+        <div>
+          <input type="email" id="email" name="email" placeholder="Email" required />
+          <div class="error" id="errorEmail"></div>
+        </div>
+        <div>
+          <input type="tel" id="phone" name="phone" placeholder="Phone" required />
+          <div class="error" id="errorPhone"></div>
+        </div>
+        <div>
+          <select id="interest" name="interest" required title="Tour Interest">
+            <option value="">Tour Interest</option>
+            <option value="safari">Safari</option>
+            <option value="beach">Beach</option>
+            <option value="mountain">Mountain</option>
+            <option value="cultural">Cultural</option>
+          </select>
+          <div class="error" id="errorInterest"></div>
+        </div>
+        <div class="grid-col-span">
+          <textarea id="message" name="message" rows="5" placeholder="Message" required></textarea>
+          <div class="error" id="errorMessage"></div>
+        </div>
+        <button type="submit" class="btn btn-max">Send Message</button>
+        <p id="submitSuccess" class="message-success">Thank you! Your message has been sent.</p>
+      </form>
+
+      <div class="info-cards secondary-transform">
+        <article class="info-card"><i class="fas fa-map-marker-alt"></i><h3>Address</h3><p>Nairobi, Kenya</p></article>
+        <article class="info-card"><i class="fas fa-phone-alt"></i><h3>Phone</h3><p>+254 700 000 000</p></article>
+        <article class="info-card"><i class="fas fa-envelope"></i><h3>Email</h3><p>info@cliqadventures.co.ke</p></article>
+      </div>
+
+      <div class="map-wrapper">
+        <iframe title="Nairobi location map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.456108923022!2d36.781949719252685!3d-1.2863892458878833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1737cf7a77ab%3A0x8b822a8d13e1b9a0!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1700000000000" width="100%" height="320" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-columns">
+      <div><h4>Cliq Adventures</h4><p>Escaping the ordinary, one adventure at a time.</p></div>
+      <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="tours.html">Tours</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Follow Us</h4><div class="social"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a></div></div>
+    </div>
+    <div class="container footer-bar">© 2024 Cliq Adventures | Victor Maina | BCS-05-0069/2024</div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const interest = document.getElementById('interest');
+      const message = document.getElementById('message');
+      let valid = true;
+
+      document.getElementById('errorName').textContent = name.value.trim() ? '' : 'Please enter your full name.';
+      document.getElementById('errorEmail').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) ? '' : 'Please enter a valid email.';
+      document.getElementById('errorPhone').textContent = phone.value.trim() ? '' : 'Please enter your phone number.';
+      document.getElementById('errorInterest').textContent = interest.value ? '' : 'Please select a tour interest.';
+      document.getElementById('errorMessage').textContent = message.value.trim() ? '' : 'Please enter a message.';
+
+      if (!name.value.trim() || !email.value.trim() || !phone.value.trim() || !interest.value || !message.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById('submitSuccess').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('submitSuccess').style.display = 'none';
+        }, 3500);
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
